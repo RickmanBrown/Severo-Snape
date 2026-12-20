@@ -48,7 +48,7 @@ function Sobre({ aoVoltar }) {
           </p>
         </section>
 
-        <section>
+        <section className="fade-item" style={{ animationDelay: '0.6s' }}>
           <h3>O Legado Invisível</h3>
           <p>
             Eu fui o mestre que controlou as variáveis da guerra sem nunca reivindicar o tabuleiro. Enquanto Potter era o rosto da resistência, eu era o seu mecanismo interno. Sem minhas correções em poções, ele não teria sobrevivido; sem minha oclumência, a Ordem teria caído décadas atrás.

@@ -1,207 +1,264 @@
-import React, { useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { capaDoLivro, montarPaginas, normalizar, partes, textoDaSecao } from "../../data/livro/index.js";
+import Blocos from "./Blocos.jsx";
+import Receita from "./Receita.jsx";
+import { Margem } from "./Elementos.jsx";
+import "./Livro.css";
 
-const dadosLivro = [
-  { 
-    id: 0, 
-    tipo: 'capa', 
-    titulo: "Estudos Avançados no Preparo de Poções", 
-    autor: "Libatius Borage",
-    assinatura: "Propriedade do Príncipe Mestiço" 
-  },
-  { 
-    id: 1, 
-    tipo: 'sumario', 
-    titulo: "Conteúdo" 
-  },
-  { 
-    id: 2, 
-    tipo: 'introdução', 
-    titulo: "Introdução", 
-    texto: "Este livro é a culminação de décadas de estudo sobre as propriedades voláteis dos ingredientes mágicos. A precisão é a diferença entre a cura e o desastre.",
-    anotacao: "Borage é muito prolixo. Ignore as primeiras 10 páginas de teoria e vá direto ao que importa." 
-  },
-  { 
-    id: 3, 
-    tipo: 'capitulo',
-    titulo: "Poção do Morto-Vivo", 
-    texto: "Corte a vagem de Sopoforous com uma faca de prata para extrair o suco. A mistura deve apresentar uma coloração lilás clara e consistência viscosa.", 
-    anotacao: "NÃO CORTE! Esmague com a lateral da lâmina de prata, libera muito mais suco. Mexa 7 vezes no sentido horário e 1 vez no anti-horário." 
-  },
-  { 
-    id: 4, 
-    tipo: 'capitulo',
-    titulo: "Felix Felicis", 
-    texto: "A poção deve ser cozida por seis meses em fogo brando. A cor final deve ser de ouro derretido e gotas saltando da superfície como peixes dourados.", 
-    anotacao: "Uma colher de mel de fada no final estabiliza a mistura. Cuidado: o uso excessivo causa tontura e imprudência perigosa." 
-  },
-  { 
-    id: 5, 
-    tipo: 'capitulo',
-    titulo: "Sectumsempra", 
-    texto: "(Conteúdo não encontrado nos registros oficiais de Libatius Borage. Página parece ter sido adicionada posteriormente.)", 
-    anotacao: "SECTUMSEMPRA. Para inimigos. Um feitiço de corte profundo que nunca para de sangrar a menos que o contrafeitiço seja aplicado rapidamente." 
+const paginas = montarPaginas();
+const indicePorId = new Map(paginas.map((p, i) => [p.id, i]));
+const textoBusca = paginas.map((p) => (p.tipo === "receita" || p.tipo === "texto" ? normalizar(textoDaSecao(p)) : ""));
+const CHAVE_PAGINA = "diario-principe:pagina";
+
+function paginaInicial() {
+  try {
+    const salvo = localStorage.getItem(CHAVE_PAGINA);
+    return indicePorId.get(salvo) ?? 0;
+  } catch {
+    return 0;
   }
-];
+}
 
-const IconeFechar = () => <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>;
-const IconeAnterior = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>;
-const IconeProxima = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>;
-const IconeSumario = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 6h16M4 12h16M4 18h7"/></svg>;
-
-const Livro = ({ aoVoltar }) => {
-  const [pagina, setPagina] = useState(0);
-  const atual = dadosLivro[pagina];
-
-  const estilos = {
-    overlay: {
-      position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh',
-      backgroundColor: '#1a1a1a',
-      zIndex: 9999, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-      padding: '20px', boxSizing: 'border-box'
-    },
-    livroFisico: {
-      backgroundColor: '#FAFAF8', 
-      maxWidth: '800px', width: '100%', height: '90vh',
-      borderRadius: '4px 12px 12px 4px',
-      boxShadow: '-10px 0 20px rgba(0,0,0,0.5), inset 15px 0 20px rgba(0,0,0,0.05)', 
-      display: 'flex', flexDirection: 'column', 
-      overflow: 'hidden', position: 'relative'
-    },
-    paginaInterna: {
-      flex: 1, overflowY: 'auto', padding: '60px 50px',
-      display: 'flex', flexDirection: 'column',
-      color: '#2b2b2b'
-    },
-    tituloBook: {
-      fontFamily: '"Playfair Display", serif',
-      fontSize: '2.8rem', color: '#111', borderBottom: '1px solid #ddd', paddingBottom: '15px', marginBottom: '25px'
-    },
-    textoOriginal: {
-      fontFamily: '"Lora", serif',
-      fontSize: '1.25rem', lineHeight: '1.9', textAlign: 'justify', color: '#333'
-    },
-    snapeAnotacao: {
-      fontFamily: '"Alex Brush", cursive', 
-      color: '#0a1931', 
-      fontSize: '2.4rem', marginTop: '35px', padding: '15px 20px',
-      borderLeft: '2px solid rgba(10, 25, 49, 0.2)', backgroundColor: 'rgba(10, 25, 49, 0.02)',
-      lineHeight: '1.3'
-    },
-    btnControle: {
-      background: 'transparent', border: '1px solid #ddd', borderRadius: '4px',
-      padding: '10px 20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px',
-      fontFamily: '"Lora", serif', fontSize: '1rem', color: '#555', transition: 'all 0.3s'
-    }
-  };
-
-  const renderConteudo = () => {
-    switch (atual.tipo) {
-      case 'capa':
-        return (
-          <div style={{ margin: 'auto', textAlign: 'center', animation: 'fadeIn 0.8s ease' }}>
-            <h1 style={{ fontFamily: '"Playfair Display", serif', fontSize: '3.5rem', textTransform: 'uppercase', letterSpacing: '2px', color: '#111', marginBottom: '20px' }}>
-              {atual.titulo}
-            </h1>
-            <p style={{ fontFamily: '"Lora", serif', fontSize: '1.2rem', letterSpacing: '5px', color: '#666', textTransform: 'uppercase' }}>
-              {atual.autor}
-            </p>
-            <div style={{ fontFamily: '"Alex Brush", cursive', color: '#0a1931', fontSize: '3rem', marginTop: '100px' }}>
-              {atual.assinatura}
-            </div>
-          </div>
-        );
-
-      case 'sumario':
-        return (
-          <div style={{ animation: 'fadeIn 0.5s ease', maxWidth: '600px', margin: '0 auto', width: '100%' }}>
-            <h2 style={estilos.tituloBook}>{atual.titulo}</h2>
-            <ul style={{ listStyle: 'none', padding: 0, marginTop: '30px' }}>
-              {dadosLivro.map((d, index) => index > 1 && (
-                <li 
-                  key={d.id} 
-                  style={{ fontFamily: '"Lora", serif', fontSize: '1.3rem', padding: '15px 0', borderBottom: '1px solid #eee', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', color: '#444' }}
-                  onClick={() => setPagina(index)}
-                  onMouseEnter={(e) => e.currentTarget.style.color = '#000'}
-                  onMouseLeave={(e) => e.currentTarget.style.color = '#444'}
-                >
-                  <span>{d.titulo}</span>
-                  <span style={{ color: '#999' }}>{index}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-
-      default:
-        return (
-          <div style={{ animation: 'fadeIn 0.5s ease', maxWidth: '650px', margin: '0 auto' }}>
-            <h2 style={estilos.tituloBook}>{atual.titulo}</h2>
-            <p style={estilos.textoOriginal}>{atual.texto}</p>
-            {atual.anotacao && (
-              <div style={estilos.snapeAnotacao}>
-                "{atual.anotacao}"
-              </div>
-            )}
-          </div>
-        );
-    }
-  };
-
+function Capa({ aoAbrir }) {
   return (
-    <div style={estilos.overlay}>
-      <button 
-        style={{ position: 'absolute', top: 30, right: 40, background: 'none', border: 'none', color: '#fff', cursor: 'pointer', opacity: 0.7, transition: 'opacity 0.2s' }} 
-        onClick={aoVoltar}
-        onMouseEnter={(e) => e.currentTarget.style.opacity = 1}
-        onMouseLeave={(e) => e.currentTarget.style.opacity = 0.7}
-      >
-        <IconeFechar />
-      </button>
-      <div style={estilos.livroFisico}>
-        <div style={estilos.paginaInterna} className="custom-scrollbar">
-          {renderConteudo()}
-        </div>
-        <footer style={{ padding: '20px 40px', borderTop: '1px solid #eee', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff' }}>
-          <button style={estilos.btnControle} onClick={() => setPagina(1)} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f5f5f5'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}>
-            <IconeSumario /> Sumário
-          </button>
-          
-          <div style={{ display: 'flex', gap: '15px' }}>
-            <button 
-              style={{ ...estilos.btnControle, opacity: pagina === 0 ? 0.3 : 1, cursor: pagina === 0 ? 'default' : 'pointer' }} 
-              disabled={pagina === 0} 
-              onClick={() => setPagina(pagina - 1)}
-              onMouseEnter={(e) => !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = '#f5f5f5')} 
-              onMouseLeave={(e) => !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = 'transparent')}
-            >
-              <IconeAnterior /> Anterior
-            </button>
-            <button 
-              style={{ ...estilos.btnControle, opacity: pagina === dadosLivro.length - 1 ? 0.3 : 1, cursor: pagina === dadosLivro.length - 1 ? 'default' : 'pointer' }} 
-              disabled={pagina === dadosLivro.length - 1} 
-              onClick={() => setPagina(pagina + 1)}
-              onMouseEnter={(e) => !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = '#f5f5f5')} 
-              onMouseLeave={(e) => !e.currentTarget.disabled && (e.currentTarget.style.backgroundColor = 'transparent')}
-            >
-              Próxima <IconeProxima />
-            </button>
-          </div>
-        </footer>
+    <div className="capa">
+      <div className="capa-moldura">
+        <span className="capa-ornamento">❧</span>
+        <h1 className="capa-titulo">{capaDoLivro.titulo}</h1>
+        <div className="capa-divisor" />
+        <p className="capa-autor">{capaDoLivro.autor}</p>
+        <p className="capa-edicao">Edição revista para alunos do sexto ano</p>
+        <p className="capa-assinatura">{capaDoLivro.assinatura}</p>
+        <button type="button" className="btn-tinta" onClick={aoAbrir}>
+          Abrir o livro
+        </button>
       </div>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
-        
-        @keyframes fadeIn { 
-          from { opacity: 0; transform: translateY(10px); } 
-          to { opacity: 1; transform: translateY(0); } 
-        }
-        
-        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #ccc; }
-      `}</style>
     </div>
   );
-};
+}
 
-export default Livro;
+function Sumario({ irParaId }) {
+  return (
+    <div className="sumario">
+      <h2 className="titulo-pagina">Sumário</h2>
+      <p className="sumario-intro">Cinco partes, dezessete capítulos e as correções de um aluno que sabia mais que o autor.</p>
+      <button type="button" className="sumario-prefacio" onClick={() => irParaId("prefacio")}>
+        Prefácio
+      </button>
+      {partes.map((parte) => (
+        <section key={parte.id} className="sumario-parte">
+          <h3>
+            <span>{parte.numero}</span> {parte.titulo} <small>{parte.ano}</small>
+          </h3>
+          <ul>
+            {parte.capitulos.map((cap) => (
+              <li key={cap.id}>
+                <button type="button" onClick={() => irParaId(cap.id)}>
+                  <span className="sumario-num">{cap.numero}</span>
+                  <span className="sumario-titulo">{cap.titulo}</span>
+                  <span className="sumario-pontos" />
+                  <span className="sumario-qtd">{indicePorId.get(cap.id) + 1}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <Margem>Pule a teoria por sua conta e risco. Os que pulam costumam aparecer na Ala Hospitalar.</Margem>
+    </div>
+  );
+}
+
+function AberturaCapitulo({ pagina, irParaId }) {
+  const { capitulo, parte } = pagina;
+  return (
+    <div className="abertura-capitulo">
+      <p className="abertura-parte">
+        {parte.numero} · {parte.titulo}
+      </p>
+      <span className="abertura-numero">{capitulo.numero}</span>
+      <h2 className="abertura-titulo">{capitulo.titulo}</h2>
+      <div className="capa-divisor" />
+      {capitulo.abertura && <p className="abertura-texto">{capitulo.abertura}</p>}
+      <Margem>{capitulo.margemAbertura}</Margem>
+      <ol className="abertura-lista">
+        {capitulo.secoes.map((s) => (
+          <li key={s.id}>
+            <button type="button" onClick={() => irParaId(s.id)}>
+              {s.tipo === "receita" && <span className="icone-receita" title="Receita">⚗</span>}
+              {s.titulo}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Texto({ pagina }) {
+  return (
+    <article className={`texto-secao ${pagina.tema ? `tema-${pagina.tema}` : ""}`}>
+      <header>
+        <h2 className="titulo-pagina">{pagina.titulo}</h2>
+        {pagina.subtitulo && <p className="receita-subtitulo">{pagina.subtitulo}</p>}
+      </header>
+      <Blocos blocos={pagina.blocos} />
+    </article>
+  );
+}
+
+function Indice({ atualId, irParaId, busca, setBusca, resultados }) {
+  const capituloAtual = paginas[indicePorId.get(atualId)]?.capitulo?.id;
+  return (
+    <nav className="indice" aria-label="Índice do livro">
+      <div className="indice-busca">
+        <input
+          type="search"
+          placeholder="Buscar poção, ingrediente…"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          aria-label="Buscar no livro"
+        />
+      </div>
+
+      {busca.trim() ? (
+        <div className="indice-resultados">
+          <p className="indice-contagem">
+            {resultados.length} {resultados.length === 1 ? "página encontrada" : "páginas encontradas"}
+          </p>
+          {resultados.map((p) => (
+            <button key={p.id} type="button" className={p.id === atualId ? "ativo" : ""} onClick={() => irParaId(p.id)}>
+              <small>{p.capitulo?.numero ?? "Prefácio"}</small>
+              {p.titulo}
+            </button>
+          ))}
+          {resultados.length === 0 && <p className="correcao-mao">Nada. Talvez você tenha escrito errado. Como sempre.</p>}
+        </div>
+      ) : (
+        <div className="indice-arvore">
+          <button type="button" className={`indice-capitulo ${atualId === "sumario" ? "ativo" : ""}`} onClick={() => irParaId("sumario")}>
+            Sumário
+          </button>
+          <button type="button" className={`indice-capitulo ${atualId === "prefacio" ? "ativo" : ""}`} onClick={() => irParaId("prefacio")}>
+            Prefácio
+          </button>
+          {partes.map((parte) => (
+            <div key={parte.id} className="indice-parte">
+              <p className="indice-parte-titulo">
+                {parte.numero} — {parte.titulo}
+              </p>
+              {parte.capitulos.map((cap) => (
+                <details key={cap.id} open={cap.id === capituloAtual}>
+                  <summary className={cap.id === capituloAtual ? "atual" : ""}>
+                    <span>{cap.numero.replace("Capítulo ", "")}</span> {cap.titulo}
+                  </summary>
+                  <button type="button" className={atualId === cap.id ? "ativo" : ""} onClick={() => irParaId(cap.id)}>
+                    Abertura do capítulo
+                  </button>
+                  {cap.secoes.map((s) => (
+                    <button key={s.id} type="button" className={atualId === s.id ? "ativo" : ""} onClick={() => irParaId(s.id)}>
+                      {s.tipo === "receita" && <span className="icone-receita">⚗</span>}
+                      {s.titulo}
+                    </button>
+                  ))}
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+}
+
+export default function Livro({ aoVoltar }) {
+  const [indice, setIndice] = useState(paginaInicial);
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [busca, setBusca] = useState("");
+  const folhaRef = useRef(null);
+  const atual = paginas[indice];
+
+  const irPara = useCallback((i) => {
+    if (i < 0 || i >= paginas.length) return;
+    setIndice(i);
+    setMenuAberto(false);
+  }, []);
+  const irParaId = useCallback((id) => irPara(indicePorId.get(id) ?? 0), [irPara]);
+
+  const resultados = useMemo(() => {
+    const termo = normalizar(busca.trim());
+    if (!termo) return [];
+    return paginas.filter((_, i) => textoBusca[i].includes(termo));
+  }, [busca]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHAVE_PAGINA, atual.id);
+    } catch {
+      /* armazenamento indisponível: segue sem lembrar a página */
+    }
+    folhaRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [atual.id]);
+
+  useEffect(() => {
+    const aoTeclar = (e) => {
+      if (e.target.closest?.("input, textarea")) return;
+      if (e.key === "ArrowRight") setIndice((i) => Math.min(i + 1, paginas.length - 1));
+      if (e.key === "ArrowLeft") setIndice((i) => Math.max(i - 1, 0));
+      if (e.key === "Escape") setMenuAberto(false);
+    };
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, []);
+
+  const rotulo = atual.capitulo ? `${atual.parte.numero} · ${atual.capitulo.numero}` : atual.titulo;
+
+  let conteudo;
+  if (atual.tipo === "capa") conteudo = <Capa aoAbrir={() => irPara(1)} />;
+  else if (atual.tipo === "sumario") conteudo = <Sumario irParaId={irParaId} />;
+  else if (atual.tipo === "abertura") conteudo = <AberturaCapitulo pagina={atual} irParaId={irParaId} />;
+  else if (atual.tipo === "receita") conteudo = <Receita key={atual.id} secao={atual} />;
+  else conteudo = <Texto pagina={atual} />;
+
+  return (
+    <div className="livro-overlay">
+      <header className="livro-barra">
+        <button type="button" className="barra-botao" onClick={() => setMenuAberto((v) => !v)} aria-expanded={menuAberto}>
+          <span aria-hidden="true">☰</span> Índice
+        </button>
+        <p className="barra-rotulo">{rotulo}</p>
+        <button type="button" className="barra-botao" onClick={aoVoltar}>
+          Fechar livro <span aria-hidden="true">✕</span>
+        </button>
+      </header>
+
+      <div className="livro-corpo">
+        <aside className={`livro-lateral ${menuAberto ? "aberta" : ""}`}>
+          <Indice atualId={atual.id} irParaId={irParaId} busca={busca} setBusca={setBusca} resultados={resultados} />
+        </aside>
+        {menuAberto && <button type="button" className="lateral-fundo" aria-label="Fechar índice" onClick={() => setMenuAberto(false)} />}
+
+        <main className="livro-mesa">
+          <div className={`folha ${atual.tipo === "capa" ? "folha-capa" : ""} ${atual.tema === "legado" ? "folha-legado" : ""}`} ref={folhaRef}>
+            <div key={atual.id} className="folha-conteudo virar-pagina">
+              {conteudo}
+            </div>
+            {atual.tipo !== "capa" && <span className="numero-pagina">— {indice + 1} —</span>}
+          </div>
+        </main>
+      </div>
+
+      <footer className="livro-rodape">
+        <button type="button" className="barra-botao" onClick={() => irPara(indice - 1)} disabled={indice === 0}>
+          ← Anterior
+        </button>
+        <div className="progresso" aria-hidden="true">
+          <span style={{ width: `${((indice + 1) / paginas.length) * 100}%` }} />
+        </div>
+        <button type="button" className="barra-botao" onClick={() => irPara(indice + 1)} disabled={indice === paginas.length - 1}>
+          Próxima →
+        </button>
+      </footer>
+    </div>
+  );
+}
