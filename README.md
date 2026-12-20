@@ -2,22 +2,27 @@
 
 Um projeto imersivo de Front-end inspirado no universo de Harry Potter, focado na experiência de usuário (UX) e em transições cinematográficas. Este site serve como a porta de entrada para o "Livro de Poções Avançadas" de Severus Snape.
 
-## 🪄 Funcionalidades Atuais
-- **Capa Imersiva:** Layout dividido com imagem em 100% da altura e tipografia épica.
-- **Transição de Tinta:** Efeito visual de mancha de tinta negra ao clicar em "Desvendar Segredos", simulando a magia do diário.
-- **Ambiente Animado:** Movimento de névoa e partículas para simular as masmorras de Hogwarts.
-- **Capítulos do Livro:** Navegação estruturada por capítulos para futura expansão de conteúdo.
+## 🪄 Funcionalidades
+- **Capa Imersiva:** Layout dividido com o retrato em 100% da altura, partículas mágicas e tipografia épica.
+- **Transição de Tinta:** Mancha de tinta negra que engole a tela a cada troca de capítulo.
+- **O Livro de Poções:** Leitor em tela cheia com 5 partes e 17 capítulos — teoria, catálogos e dezenas de receitas com ingredientes, modo de preparo, correções riscadas à mão pelo Príncipe, carimbos ("Confidencial", "Letal se mal preparada"), amostra da cor final e efeitos de vapor, faíscas e névoa.
+- **Busca e índice:** Índice lateral por capítulo, busca por poção ou ingrediente e navegação pelas setas do teclado. O livro lembra a última página lida.
+- **Estoque Privado:** Catálogo de ervas, insumos animais, minerais, instrumentos e equipamentos de proteção, com filtro e grau de perigo.
+- **Feitiços Autorais:** Sectumsempra, Levicorpus, Muffliato e os encantamentos usados no laboratório, com animação ao "pronunciar".
+- **A Penseira:** Linha do tempo da história das poções em frascos de memória.
 
 ## 🛠️ Tecnologias Utilizadas
-- **React.js** (Estrutura e Gerenciamento de Estado)
-- **CSS3** (Animações de Keyframes, Flexbox e Efeitos Visuais)
-- **Google Fonts** (Cinzel e Lora para estética de livro antigo)
+- **React.js + Vite** (estrutura e estado — 100% front-end, sem backend nem banco de dados)
+- **CSS3** (keyframes, grid, flexbox e efeitos visuais)
+- **Google Fonts** (Cinzel, IM Fell English, Lora, Caveat e Kolker Brush)
 
-## 🚧 Próximos Passos (O Caminho do Bruxo)
-Este projeto foi desenhado para evoluir para uma aplicação Full-Stack. Os planos futuros incluem:
-- **Integração com Backend Java (Spring Boot):** - Gerenciamento de um banco de dados de ingredientes e poções.
-  - Sistema de autenticação (Desbloqueio de capítulos via feitiços).
-  - Lógica de mistura de poções processada no servidor.
+## ▶️ Como rodar
+```bash
+npm install
+npm run dev
+```
+
+Todo o conteúdo fica em arquivos estáticos dentro de `src/data/`.
 
 ## ✒️ "Este livro é propriedade do Príncipe Mestiço"
 Projeto desenvolvido como estudo de interface e lógica de transição.

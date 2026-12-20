@@ -1,97 +1,81 @@
-import React, { useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
-import Home from './pages/Home.jsx';
-import Sobre from './pages/Sobre.jsx';
-import Livro from './pages/livro/Livro.jsx';
-import Estoque from './pages/Estoque.jsx';
-import Feiticos from './pages/Feiticos.jsx'; 
-import Penseira from './pages/Penseira.jsx';
+import Home from "./pages/Home.jsx";
+import Sumario from "./pages/Sumario.jsx";
+import Sobre from "./pages/Sobre.jsx";
+import Livro from "./pages/livro/Livro.jsx";
+import Estoque from "./pages/Estoque.jsx";
+import Feiticos from "./pages/Feiticos.jsx";
+import Penseira from "./pages/Penseira.jsx";
+
+const DURACAO_TINTA = 1100;
+const PAGINAS_COM_RETRATO = ["Home", "Sumario", "Sobre"];
+const imagemSnape = `${import.meta.env.BASE_URL}img/fotosnape-1.png`;
 
 function App() {
   const [animando, setAnimando] = useState(false);
-  const [paginaAtiva, setPaginaAtiva] = useState('Home');
-  
+  const [paginaAtiva, setPaginaAtiva] = useState("Home");
+  const temporizador = useRef(null);
+
+  useEffect(() => () => clearTimeout(temporizador.current), []);
+
   const navegarPara = (novaPagina) => {
+    if (animando || novaPagina === paginaAtiva) return;
     setAnimando(true);
-    setTimeout(() => {
+    temporizador.current = setTimeout(() => {
       setPaginaAtiva(novaPagina);
       setAnimando(false);
-    }, 1500);
+      window.scrollTo(0, 0);
+    }, DURACAO_TINTA);
   };
+
+  const voltarAoSumario = () => navegarPara("Sumario");
 
   const renderizarPagina = () => {
     switch (paginaAtiva) {
-      case 'Home':
-        return <Home aoDesvendar={() => navegarPara('Sumario')} />;
-      
-      case 'Sumario':
-        return (
-          <div className="mensagem-secreta">
-            <h2>Estudos de Poções Avançadas</h2>
-            <div className="divider"></div>
-            <p className="instrucoes">"Este livro é propriedade do Príncipe Mestiço."</p>
-
-            <nav className="capitulos-lista">
-              <div className="capitulo-item">
-                <span>Capítulo I</span>
-                <button onClick={() => navegarPara('Sobre')}>O Príncipe Mestiço: Quem sou eu?</button>
-              </div>
-              
-              <div className="capitulo-item">
-                <span>Capítulo II</span>
-                <button onClick={() => navegarPara('Livro')}>Poções Avançadas: Receitas Editadas</button>
-              </div>
-              
-              <div className="capitulo-item">
-                <span>Capítulo III</span>
-                <button onClick={() => navegarPara('Estoque')}>Estoque Privado de Ingredientes</button>
-              </div>
-              
-              <div className="capitulo-item">
-                <span>Capítulo IV</span>
-                <button onClick={() => navegarPara('Feiticos')}>Sectumsempra e Feitiços Autorais</button>
-              </div>
-              
-              <div className="capitulo-item">
-                <span>Capítulo V</span>
-                <button onClick={() => navegarPara('Penseira')}>A Penseira: Memórias do Diretor</button>
-              </div>
-            </nav>
-
-            <button className="back-button" onClick={() => navegarPara('Home')}>
-              Fechar Livro
-            </button>
-          </div>
-        );
-
-      case 'Sobre': return <Sobre aoVoltar={() => navegarPara('Sumario')} />;
-      case 'Livro': return <Livro aoVoltar={() => navegarPara('Sumario')} />;
-      case 'Estoque': return <Estoque aoVoltar={() => navegarPara('Sumario')} />;
-      case 'Feiticos': return <Feiticos aoVoltar={() => navegarPara('Sumario')} />;
-      case 'Penseira': return <Penseira aoVoltar={() => navegarPara('Sumario')} />;
-      default: return <Home aoDesvendar={() => navegarPara('Sumario')} />;
+      case "Sumario":
+        return <Sumario aoNavegar={navegarPara} aoFechar={() => navegarPara("Home")} />;
+      case "Sobre":
+        return <Sobre aoVoltar={voltarAoSumario} />;
+      case "Livro":
+        return <Livro aoVoltar={voltarAoSumario} />;
+      case "Estoque":
+        return <Estoque aoVoltar={voltarAoSumario} />;
+      case "Feiticos":
+        return <Feiticos aoVoltar={voltarAoSumario} />;
+      case "Penseira":
+        return <Penseira aoVoltar={voltarAoSumario} />;
+      default:
+        return <Home aoDesvendar={() => navegarPara("Sumario")} />;
     }
   };
 
+  const comRetrato = PAGINAS_COM_RETRATO.includes(paginaAtiva);
+
   return (
-    <main className="container">
+    <main className={`container ${comRetrato ? "" : "container-rolavel"}`}>
+      <div className={`ink-splash-overlay ${animando ? "active" : ""}`} aria-hidden="true" />
+      <div className="magic-particles" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, i) => (
+          <span key={i} style={{ "--i": i }} />
+        ))}
+      </div>
 
-      <div className={`ink-splash-overlay ${animando ? 'active' : ''}`}></div>
-
-      <div className="magic-particles"></div>
-
-      <div className="content">
-        {paginaAtiva !== 'Livro' && (
+      {comRetrato ? (
+        <div className="content">
           <div className="image-container">
-            <img src="./img/fotosnape-1.png" alt="Severus Snape" />
-            <div className="image-overlay"></div>
+            <img src={imagemSnape} alt="Severus Snape, o Príncipe Mestiço" />
+            <div className="image-overlay" />
           </div>
-        )}
-
-        <div className={`text ${paginaAtiva === 'Livro' ? 'modo-leitura' : ''}`}>
+          <div className="text" key={paginaAtiva}>
+            {renderizarPagina()}
+          </div>
+        </div>
+      ) : (
+        <div className="pagina-cheia" key={paginaAtiva}>
           {renderizarPagina()}
         </div>
-      </div>
+      )}
     </main>
   );
 }
