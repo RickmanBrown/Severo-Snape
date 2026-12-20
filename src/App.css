@@ -96,6 +96,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 18%;
   display: block;
   filter: sepia(20%) contrast(110%) brightness(72%) saturate(85%);
   animation: retratoRespira 22s ease-in-out infinite alternate;
@@ -723,50 +724,61 @@ h2 {
   display: grid;
   place-content: center;
   text-align: center;
-  background: radial-gradient(circle, rgba(74, 222, 128, 0.15), rgba(5, 7, 10, 0.92) 60%);
-  animation: encantamento 2.6s ease forwards;
+  gap: 1.4rem;
+  padding: 2rem;
+  background: radial-gradient(circle, rgba(16, 48, 32, 0.96), rgba(3, 5, 8, 0.98) 65%);
+  backdrop-filter: blur(6px);
+  animation: encantamento 4.2s ease forwards;
   cursor: pointer;
   overflow: hidden;
 }
 
 .encantamento.categoria-trevas,
 .encantamento:has(.corte) {
-  background: radial-gradient(circle, rgba(179, 18, 42, 0.25), rgba(5, 7, 10, 0.94) 60%);
+  background: radial-gradient(circle, rgba(60, 8, 16, 0.96), rgba(3, 5, 8, 0.98) 65%);
 }
 
 @keyframes encantamento {
   0% { opacity: 0; }
-  12% { opacity: 1; }
-  80% { opacity: 1; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 .encantamento-nome {
-  font-family: "Kolker Brush", cursive;
-  font-size: clamp(3.5rem, 11vw, 8rem);
-  color: #eafff1;
-  text-shadow: 0 0 30px rgba(74, 222, 128, 0.8), 0 0 80px rgba(74, 222, 128, 0.4);
-  animation: pronunciar 2.6s ease forwards;
+  overflow-wrap: anywhere;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  line-height: 1.1;
+  color: #f2fff6;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 24px rgba(74, 222, 128, 0.55);
+  animation: pronunciar 4.2s ease forwards;
 }
 
 .encantamento.categoria-trevas .encantamento-nome,
 .encantamento:has(.corte) .encantamento-nome {
-  color: #ffe3e6;
-  text-shadow: 0 0 30px rgba(179, 18, 42, 0.9), 0 0 80px rgba(179, 18, 42, 0.5);
+  color: #fff0f2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 24px rgba(220, 38, 60, 0.6);
 }
 
 @keyframes pronunciar {
-  0% { transform: scale(0.7); letter-spacing: 0.4em; filter: blur(8px); }
-  25% { transform: scale(1); letter-spacing: 0.02em; filter: blur(0); }
-  100% { transform: scale(1.05); }
+  0% { transform: scale(0.8); letter-spacing: 0.3em; filter: blur(6px); }
+  15% { transform: scale(1); letter-spacing: 0.04em; filter: blur(0); }
+  100% { transform: scale(1.03); letter-spacing: 0.04em; }
 }
 
 .encantamento-nota {
-  font-family: "Caveat", cursive;
-  font-size: 1.6rem;
-  color: #a7c4ff;
+  max-width: 34ch;
+  margin: 0 auto;
+  font-family: "Lora", serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  line-height: 1.5;
+  color: #f1f5f9;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
   opacity: 0;
-  animation: fadeIn 0.8s 0.6s ease-out forwards;
+  animation: fadeIn 0.8s 0.5s ease-out forwards;
 }
 
 .corte {
@@ -1088,6 +1100,9 @@ h2 {
   .image-container {
     flex: none;
     height: 42vh;
+    height: 42svh;
+    min-height: 220px;
+    max-height: 520px;
   }
 
   .image-overlay {
@@ -1097,9 +1112,11 @@ h2 {
     background: linear-gradient(to top, var(--fundo-painel), transparent);
   }
 
+  /* o painel de texto ocupa todo o resto da tela, sem faixa vazia embaixo */
   .text {
-    flex: none;
-    padding: 2rem 1.4rem 3rem;
+    flex: 1 0 auto;
+    justify-content: safe center;
+    padding: 2rem clamp(1.4rem, 6vw, 3.5rem) 3rem;
     overflow: visible;
   }
 
@@ -1115,12 +1132,226 @@ h2 {
     -webkit-mask-image: none;
   }
 
+  .texto-longo {
+    padding-right: 0;
+  }
+
   .campo-busca {
     min-width: 0;
     width: 100%;
   }
 
+  .estoque-controles,
   .estoque-filtros {
     width: 100%;
+  }
+
+  .pagina-secao {
+    padding-top: 3rem;
+  }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+  .book-badge {
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+  }
+
+  .enter-button {
+    width: 100%;
+    padding: 15px 20px;
+  }
+
+  /* botão de voltar com área de toque confortável */
+  .back-button {
+    padding: 12px 0;
+  }
+
+  .capitulo-item {
+    padding-left: 1rem;
+  }
+
+  .capitulo-item button {
+    font-size: 1.1rem;
+    padding: 2px 0;
+  }
+
+  /* abas viram uma faixa que desliza para o lado, em vez de empilhar */
+  .abas {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * clamp(1.2rem, 4vw, 3rem));
+    padding: 2px clamp(1.2rem, 4vw, 3rem) 6px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 1.2rem, #000 calc(100% - 1.6rem), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 1.2rem, #000 calc(100% - 1.6rem), transparent);
+  }
+
+  .abas::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aba {
+    flex: none;
+    white-space: nowrap;
+    min-height: 44px;
+    scroll-snap-align: start;
+  }
+
+  .pagina-secao {
+    padding-top: 2.4rem;
+    padding-bottom: 3rem;
+  }
+
+  .estoque-grid,
+  .feiticos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frascos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+
+  .bacia {
+    width: min(340px, 84vw);
+    padding: 12px;
+  }
+
+  .memoria-overlay {
+    padding: 0.8rem;
+    overflow-y: auto;
+  }
+
+  .memoria {
+    padding: 2rem 1.2rem 1.4rem;
+    border-radius: 40% 40% 12px 12px / 12% 12% 12px 12px;
+    margin: auto 0;
+  }
+
+  .memoria h3 {
+    font-size: 1.4rem;
+  }
+
+  .memoria.especial h3 {
+    font-size: 2.8rem;
+  }
+
+  .memoria p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  /* Anterior | Próxima lado a lado, Emergir embaixo */
+  .memoria-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .memoria-nav button {
+    min-height: 44px;
+    letter-spacing: 1px;
+  }
+
+  .memoria-nav button:nth-child(2) {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .encantamento-nota {
+    font-size: 1.15rem;
+  }
+}
+
+/* Celular deitado e telas baixas */
+@media (max-height: 520px) and (orientation: landscape) {
+  .content {
+    flex-direction: row;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .image-container {
+    flex: 0 0 38%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .image-overlay {
+    inset: 0 0 0 auto;
+    width: 55%;
+    height: auto;
+    background: linear-gradient(to right, transparent, var(--fundo-painel));
+  }
+
+  .container:not(.container-rolavel) {
+    overflow: hidden;
+  }
+
+  .text {
+    flex: 1;
+    overflow-y: auto;
+    justify-content: safe center;
+    padding: 1.4rem 2rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1.5rem;
+  }
+
+  .home-rodape {
+    margin-top: 1.2rem;
+  }
+
+  .sobre-container,
+  .texto-longo {
+    overflow: visible;
+  }
+}
+
+/* Telas de toque: sem efeitos de "passar o mouse" que ficam presos após o toque,
+   e com o efeito de toque aparecendo enquanto o dedo pressiona */
+@media (hover: none) {
+  .capitulo-item:hover,
+  .ingrediente-card:hover,
+  .feitico-card:hover,
+  .frasco-memoria:hover {
+    transform: none;
+  }
+
+  .enter-button:hover {
+    background: transparent;
+    color: var(--verde);
+    box-shadow: none;
+  }
+
+  .enter-button:active {
+    background: var(--verde);
+    color: var(--fundo-painel);
+  }
+
+  .back-button:hover {
+    letter-spacing: 2px;
+  }
+
+  .feitico-card:active,
+  .frasco-memoria:active,
+  .ingrediente-card:active {
+    transform: scale(0.98);
+    border-color: rgba(74, 222, 128, 0.5);
+  }
+
+  .capitulo-item:active {
+    border-left-color: var(--verde);
+  }
+}
+
+/* iPhone: campos com letra menor que 16px fazem a tela dar zoom ao tocar */
+@media (max-width: 860px) {
+  .campo-busca {
+    font-size: 16px;
   }
 }

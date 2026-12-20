@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { citacoesPenseira, memorias } from "../data/penseira.js";
 
 function Penseira({ aoVoltar }) {
@@ -61,7 +62,7 @@ function Penseira({ aoVoltar }) {
         ))}
       </ol>
 
-      {memoria && (
+      {memoria && createPortal(
         <div className="memoria-overlay" onClick={() => setAberta(null)}>
           <article
             className={`memoria ${memoria.especial ? "especial" : ""}`}
@@ -86,7 +87,8 @@ function Penseira({ aoVoltar }) {
               </button>
             </div>
           </article>
-        </div>
+        </div>,
+        document.body
       )}
 
       <button type="button" className="back-button" onClick={aoVoltar}>

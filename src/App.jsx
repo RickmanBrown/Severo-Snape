@@ -16,6 +16,7 @@ function App() {
   const [animando, setAnimando] = useState(false);
   const [paginaAtiva, setPaginaAtiva] = useState("Home");
   const temporizador = useRef(null);
+  const palco = useRef(null);
 
   useEffect(() => () => clearTimeout(temporizador.current), []);
 
@@ -26,6 +27,7 @@ function App() {
       setPaginaAtiva(novaPagina);
       setAnimando(false);
       window.scrollTo(0, 0);
+      palco.current?.scrollTo(0, 0);
     }, DURACAO_TINTA);
   };
 
@@ -53,7 +55,7 @@ function App() {
   const comRetrato = PAGINAS_COM_RETRATO.includes(paginaAtiva);
 
   return (
-    <main className={`container ${comRetrato ? "" : "container-rolavel"}`}>
+    <main ref={palco} className={`container ${comRetrato ? "" : "container-rolavel"}`}>
       <div className={`ink-splash-overlay ${animando ? "active" : ""}`} aria-hidden="true" />
       <div className="magic-particles" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => (
