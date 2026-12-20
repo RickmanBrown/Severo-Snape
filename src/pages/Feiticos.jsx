@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { categoriasFeiticos, feiticos } from "../data/feiticos.js";
 
 function Feiticos({ aoVoltar }) {
@@ -11,7 +12,7 @@ function Feiticos({ aoVoltar }) {
   const lancar = (feitico) => {
     clearTimeout(temporizador.current);
     setLancado(feitico);
-    temporizador.current = setTimeout(() => setLancado(null), 2600);
+    temporizador.current = setTimeout(() => setLancado(null), 4200);
   };
 
   const lista = categoria === "todos" ? feiticos : feiticos.filter((f) => f.categoria === categoria);
@@ -59,12 +60,13 @@ function Feiticos({ aoVoltar }) {
         ))}
       </div>
 
-      {lancado && (
+      {lancado && createPortal(
         <div className={`encantamento categoria-${lancado.categoria}`} key={lancado.nome} role="status" onClick={() => setLancado(null)}>
           {lancado.nome === "Sectumsempra" && <span className="corte" aria-hidden="true" />}
           <p className="encantamento-nome">{lancado.nome}</p>
           <p className="encantamento-nota">{lancado.nota}</p>
-        </div>
+        </div>,
+        document.body
       )}
 
       <button type="button" className="back-button" onClick={aoVoltar}>
