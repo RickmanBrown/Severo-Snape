@@ -10,6 +10,7 @@ Um projeto imersivo de Front-end inspirado no universo de Harry Potter, focado n
 - **Estoque Privado:** Catálogo de ervas, insumos animais, minerais, instrumentos e equipamentos de proteção, com filtro e grau de perigo.
 - **Feitiços Autorais:** Sectumsempra, Levicorpus, Muffliato e os encantamentos usados no laboratório, com animação ao "pronunciar".
 - **A Penseira:** Linha do tempo da história das poções em frascos de memória.
+- **O Caldeirão:** Preparo interativo de cinco poções (duas fáceis, uma média, uma difícil e uma especial), com 34 ingredientes, fogo, colher, anotações do Príncipe e nota final guardada no navegador.
 
 ## 🛠️ Tecnologias Utilizadas
 - **React.js + Vite** (estrutura e estado — 100% front-end, sem backend nem banco de dados)

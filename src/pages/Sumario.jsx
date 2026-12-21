@@ -4,6 +4,7 @@ const capitulos = [
   { numero: "III", pagina: "Estoque", titulo: "Estoque privado de ingredientes", resumo: "Ervas, criaturas, minerais e instrumentos — com o grau de perigo." },
   { numero: "IV", pagina: "Feiticos", titulo: "Sectumsempra e feitiços autorais", resumo: "As criações do Príncipe e os encantamentos do laboratório." },
   { numero: "V", pagina: "Penseira", titulo: "A Penseira: memórias do diretor", resumo: "A história das poções guardada em frascos de lembrança." },
+  { numero: "VI", pagina: "Caldeirao", titulo: "O Caldeirão: aula prática", resumo: "Cinco poções para preparar com as próprias mãos." },
 ];
 
 function Sumario({ aoNavegar, aoFechar }) {
