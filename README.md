@@ -33,4 +33,7 @@ Todo o conteúdo fica em arquivos estáticos dentro de `src/data/`.
 ## ✒️ "Este livro é propriedade do Príncipe Mestiço"
 Projeto desenvolvido como estudo de interface e lógica de transição.
 
-© 2026 Rickman Brown 
+## ©️ Direitos autorais
+© 2026 Rickman Brown. Todos os direitos reservados. O código, o design e os textos originais não podem ser copiados, modificados ou distribuídos sem autorização. Veja o arquivo [LICENSE](LICENSE).
+
+Este é um projeto de fã, sem fins lucrativos e sem vínculo oficial. Harry Potter, Severo Snape e os personagens e elementos relacionados pertencem a J.K. Rowling e à Warner Bros. Entertainment Inc.

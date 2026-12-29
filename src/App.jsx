@@ -8,6 +8,7 @@ import Estoque from "./pages/Estoque.jsx";
 import Feiticos from "./pages/Feiticos.jsx";
 import Penseira from "./pages/Penseira.jsx";
 import Caldeirao from "./pages/caldeirao/Caldeirao.jsx";
+import Direitos from "./pages/Direitos.jsx";
 
 const DURACAO_TINTA = 1100;
 const PAGINAS_COM_RETRATO = ["Home", "Sumario", "Sobre"];
@@ -88,6 +89,7 @@ function App() {
       ) : (
         <div className="pagina-cheia" key={paginaAtiva}>
           {renderizarPagina()}
+          <Direitos />
         </div>
       )}
     </main>

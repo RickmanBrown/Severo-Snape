@@ -1,3 +1,5 @@
+import Direitos from "./Direitos.jsx";
+
 function Home({ aoDesvendar }) {
   return (
     <div className="home fade-in">
@@ -11,6 +13,7 @@ function Home({ aoDesvendar }) {
         Desvendar Segredos
       </button>
       <p className="home-rodape">“Sempre.”</p>
+      <Direitos />
     </div>
   );
 }

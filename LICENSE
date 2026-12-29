@@ -1,0 +1,24 @@
+Copyright (c) 2026 Rickman Brown. Todos os direitos reservados.
+
+O Diário do Príncipe Mestiço
+
+O código-fonte, o design, o layout, os textos originais, as ilustrações em SVG
+e a organização do conteúdo deste projeto são protegidos pela Lei de Direitos
+Autorais (Lei nº 9.610/1998) e pelos tratados internacionais aplicáveis.
+
+Não é permitido copiar, modificar, distribuir, publicar, sublicenciar ou vender
+este projeto, no todo ou em parte, sem autorização prévia e por escrito do
+titular. A visualização do código no GitHub não concede licença de uso.
+
+Marcas e obras de terceiros
+---------------------------
+Este é um projeto de fã, sem fins lucrativos, sem vínculo e sem aprovação
+oficial. Harry Potter, Severo Snape, o Príncipe Mestiço, Hogwarts e os nomes,
+personagens e elementos relacionados são marcas e obras de J.K. Rowling e da
+Warner Bros. Entertainment Inc., que detêm todos os direitos sobre eles. Nenhuma
+reivindicação de propriedade é feita sobre esse material.
+
+Componentes de terceiros mantêm as próprias licenças:
+- React e Vite: licença MIT.
+- Fontes Cinzel, IM Fell English, Lora, Caveat e Kolker Brush (Google Fonts):
+  SIL Open Font License 1.1.

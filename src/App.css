@@ -219,6 +219,21 @@ h2 {
   color: rgba(207, 214, 228, 0.45);
 }
 
+/* aviso de direitos autorais */
+.direitos {
+  margin-top: 2.5rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--texto-apagado);
+}
+
+.pagina-cheia > .direitos {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.2rem clamp(1.2rem, 4vw, 3rem) 2rem;
+  border-top: 1px solid var(--borda);
+}
+
 /* 4. BOTÕES -------------------------------------------------- */
 .enter-button {
   position: relative;
