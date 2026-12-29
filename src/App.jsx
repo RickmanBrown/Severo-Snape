@@ -11,7 +11,7 @@ import Caldeirao from "./pages/caldeirao/Caldeirao.jsx";
 
 const DURACAO_TINTA = 1100;
 const PAGINAS_COM_RETRATO = ["Home", "Sumario", "Sobre"];
-const imagemSnape = `${import.meta.env.BASE_URL}img/fotosnape-1.png`;
+const pastaImg = `${import.meta.env.BASE_URL}img/`;
 
 function App() {
   const [animando, setAnimando] = useState(false);
@@ -69,7 +69,16 @@ function App() {
       {comRetrato ? (
         <div className="content">
           <div className="image-container">
-            <img src={imagemSnape} alt="Severus Snape, o Príncipe Mestiço" />
+            <img
+              src={`${pastaImg}fotosnape-1024.webp`}
+              srcSet={`${pastaImg}fotosnape-720.webp 720w, ${pastaImg}fotosnape-1024.webp 1024w`}
+              sizes="(max-width: 860px) 100vw, 50vw"
+              width="1024"
+              height="1024"
+              fetchPriority="high"
+              decoding="async"
+              alt="Severus Snape, o Príncipe Mestiço"
+            />
             <div className="image-overlay" />
           </div>
           <div className="text" key={paginaAtiva}>

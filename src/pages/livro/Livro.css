@@ -276,6 +276,7 @@
   max-width: 900px;
   height: 100%;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scroll-behavior: smooth;
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -1996,6 +1997,13 @@
 }
 
 /* Telas de toque: efeitos que dependiam do mouse respondem ao toque */
+@media (max-width: 860px), (hover: none) {
+  .tema-vidro .receita-intro {
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
+
 @media (hover: none) {
   .nivel-cartao.censurado,
   .tema-invisivel .receita-intro .paragrafo,

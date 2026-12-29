@@ -9,6 +9,7 @@
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: contain;
   background:
     radial-gradient(circle at 70% 50%, #0f172a 0%, var(--fundo) 100%);
 }
@@ -100,6 +101,7 @@
   display: block;
   filter: sepia(20%) contrast(110%) brightness(72%) saturate(85%);
   animation: retratoRespira 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 @keyframes retratoRespira {
@@ -132,6 +134,7 @@
     radial-gradient(ellipse at 100% 0%, rgba(74, 222, 128, 0.05), transparent 50%),
     var(--fundo-painel);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* 3. TIPOGRAFIA ---------------------------------------------- */
@@ -278,21 +281,20 @@ h2 {
   position: fixed;
   top: 50%;
   left: 50%;
-  width: 0;
-  height: 0;
+  width: 100vmax;
+  height: 100vmax;
   background:
     radial-gradient(circle, #000 55%, #05070a 70%, rgba(5, 7, 10, 0.9) 100%);
   border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
-  transform: translate(-50%, -50%) rotate(0deg);
+  transform: translate(-50%, -50%) scale(0) rotate(0deg);
   z-index: 999;
   pointer-events: none;
-  transition: width 1.1s cubic-bezier(0.7, 0, 0.3, 1), height 1.1s cubic-bezier(0.7, 0, 0.3, 1), transform 1.1s;
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.3, 1);
+  will-change: transform;
 }
 
 .ink-splash-overlay.active {
-  width: 300vmax;
-  height: 300vmax;
-  transform: translate(-50%, -50%) rotate(40deg);
+  transform: translate(-50%, -50%) scale(3) rotate(40deg);
   pointer-events: all;
 }
 
@@ -989,6 +991,7 @@ h2 {
   position: fixed;
   inset: 0;
   z-index: 60;
+  overscroll-behavior: contain;
   display: grid;
   place-items: center;
   padding: 1.5rem;
@@ -1347,6 +1350,71 @@ h2 {
   .capitulo-item:active {
     border-left-color: var(--verde);
   }
+}
+
+/* Celular e tablet: menos efeitos contínuos para a rolagem e as animações ficarem lisas.
+   O brilho dos títulos fica parado (animar sombra de texto redesenha a tela a cada quadro),
+   a névoa de fundo some e metade das partículas descansa. */
+@media (max-width: 860px), (hover: none) {
+  .magic-particles::before {
+    animation: none;
+  }
+
+  .magic-particles span:nth-child(n + 10) {
+    display: none;
+  }
+
+  h1 span {
+    animation: none;
+    text-shadow: 0 0 16px rgba(74, 222, 128, 0.45);
+  }
+
+  h2 {
+    animation: none;
+    text-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
+  }
+
+  .encantamento,
+  .memoria-overlay {
+    backdrop-filter: none;
+  }
+
+  .memoria-overlay {
+    background: radial-gradient(circle, rgba(22, 30, 46, 0.97), rgba(5, 7, 10, 0.99));
+  }
+
+  .ingrediente-card,
+  .feitico-card,
+  .frasco-memoria {
+    animation-duration: 0.4s;
+  }
+
+  /* Penseira: os mesmos movimentos, sem desfoque (o desfoque é refeito a cada quadro) */
+  .bacia::before,
+  .redemoinho,
+  .frasco-fio {
+    will-change: transform;
+  }
+
+  .redemoinho {
+    filter: none;
+    opacity: 0.85;
+  }
+
+  .frasco-fio {
+    filter: none;
+  }
+
+  .bacia-citacao {
+    text-shadow: 0 0 6px rgba(180, 200, 255, 0.6);
+    animation-name: citacaoSurgeLeve;
+  }
+}
+
+@keyframes citacaoSurgeLeve {
+  0% { opacity: 0; transform: scale(0.95) rotate(-4deg); }
+  15%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.04) rotate(3deg); }
 }
 
 /* iPhone: campos com letra menor que 16px fazem a tela dar zoom ao tocar */

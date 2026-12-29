@@ -17,6 +17,11 @@ Um projeto imersivo de Front-end inspirado no universo de Harry Potter, focado n
 - **CSS3** (keyframes, grid, flexbox e efeitos visuais)
 - **Google Fonts** (Cinzel, IM Fell English, Lora, Caveat e Kolker Brush)
 
+## 🔒 Segurança e celular
+- **HTTPS obrigatório:** no site publicado, quem entrar por `http://` é levado para `https://`, e a política de segurança do `index.html` (`upgrade-insecure-requests`) faz o navegador pedir tudo por HTTPS. Ao publicar, ative também a opção de HTTPS da hospedagem (no GitHub Pages: *Settings → Pages → Enforce HTTPS*).
+- **Sem dados pessoais:** o site não tem formulários, login, banco de dados nem chaves de API. O único dado guardado é o progresso (página do livro e notas do caldeirão), no próprio navegador.
+- **Leve no celular:** retrato em WebP de dois tamanhos e efeitos contínuos simplificados em telas de toque.
+
 ## ▶️ Como rodar
 ```bash
 npm install
