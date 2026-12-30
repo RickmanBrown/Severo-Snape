@@ -18,3 +18,5 @@ yarn-error.log*
 # sistema
 .DS_Store
 Thumbs.db
+
+.claude/settings.local.json
