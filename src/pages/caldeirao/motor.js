@@ -1,4 +1,4 @@
-// Regras do caldeirão, sem nada de tela: recebe o estado e a ação, devolve o novo estado.
+import { guardarNoNavegador, lerDoNavegador } from "../../armazenamento.js";
 import { falaExplosao, falasErro, ingredientePorId, pocaoPorId } from "../../data/caldeirao.js";
 
 export const NOTAS = [
@@ -8,7 +8,6 @@ export const NOTAS = [
   { id: "pessimo", nome: "Péssimo", limite: Infinity },
 ];
 
-// cada erro ou dica pesa um ponto; a posição na lista serve de ordem (0 = melhor)
 export const notaDe = ({ erros, dicas }) => NOTAS.findIndex((n) => erros + dicas <= n.limite);
 
 export function estadoInicial(pocaoId) {
@@ -53,7 +52,6 @@ function errar(estado, motivo, falaPropria) {
   };
 }
 
-// devolve null quando a ação confere com o passo, ou o motivo do erro
 function conferir(faz, acao, estado) {
   if (faz.tipo !== acao.tipo) return acao.tipo;
   if (acao.tipo === "ingrediente") {
@@ -96,7 +94,6 @@ export function reduzir(estado, acao) {
     const vazio = !estado.cor && acao.tipo !== "ingrediente";
     const falaPropria = motivo === "ingrediente" ? ingredientePorId.get(acao.id).erro : undefined;
     const comErro = errar(estado, vazio ? "vazio" : motivo, falaPropria);
-    // a volta apressada ainda conta para o relógio: é preciso esperar de novo
     return motivo === "pressa" ? { ...comErro, ultimaVolta: acao.tempo } : comErro;
   }
 
@@ -121,12 +118,11 @@ export function reduzir(estado, acao) {
   };
 }
 
-/* Melhor nota de cada poção, guardada no navegador */
 const CHAVE = "diario-principe:caldeirao";
 
 export function lerNotas() {
   try {
-    const salvo = JSON.parse(localStorage.getItem(CHAVE));
+    const salvo = JSON.parse(lerDoNavegador(CHAVE));
     return salvo && typeof salvo === "object" ? salvo : {};
   } catch {
     return {};
@@ -136,9 +132,5 @@ export function lerNotas() {
 export function guardarNota(pocaoId, nota) {
   const notas = lerNotas();
   if (Number.isInteger(notas[pocaoId]) && notas[pocaoId] <= nota) return;
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify({ ...notas, [pocaoId]: nota }));
-  } catch {
-    /* armazenamento indisponível: segue sem guardar */
-  }
+  guardarNoNavegador(CHAVE, JSON.stringify({ ...notas, [pocaoId]: nota }));
 }

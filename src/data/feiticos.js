@@ -1,5 +1,3 @@
-// Feitiços anotados nas margens do livro e citados nas receitas.
-
 export const feiticos = [
   {
     nome: "Sectumsempra",

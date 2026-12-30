@@ -1,8 +1,3 @@
-/* =========================================================
-   O DIÁRIO DO PRÍNCIPE MESTIÇO — layout e páginas
-   ========================================================= */
-
-/* 1. CONTAINER E AMBIENTE ------------------------------------ */
 .container {
   position: relative;
   width: 100vw;
@@ -78,7 +73,6 @@
   100% { transform: translate(-20px, -105vh); opacity: 0; }
 }
 
-/* 2. LAYOUT COM RETRATO (duas colunas) ------------------------ */
 .content {
   position: relative;
   z-index: 2;
@@ -137,7 +131,6 @@
   overscroll-behavior: contain;
 }
 
-/* 3. TIPOGRAFIA ---------------------------------------------- */
 .book-badge {
   font-family: "Cinzel", serif;
   font-size: 0.7rem;
@@ -219,7 +212,6 @@ h2 {
   color: rgba(207, 214, 228, 0.45);
 }
 
-/* aviso de direitos autorais */
 .direitos {
   margin-top: 2.5rem;
   font-size: 0.78rem;
@@ -234,7 +226,6 @@ h2 {
   border-top: 1px solid var(--borda);
 }
 
-/* 4. BOTÕES -------------------------------------------------- */
 .enter-button {
   position: relative;
   width: fit-content;
@@ -291,7 +282,6 @@ h2 {
   letter-spacing: 4px;
 }
 
-/* 5. TRANSIÇÃO DE TINTA -------------------------------------- */
 .ink-splash-overlay {
   position: fixed;
   top: 50%;
@@ -313,7 +303,6 @@ h2 {
   pointer-events: all;
 }
 
-/* 6. SUMÁRIO ------------------------------------------------- */
 .capitulos-lista {
   display: flex;
   flex-direction: column;
@@ -368,7 +357,6 @@ h2 {
   color: var(--texto-apagado);
 }
 
-/* 7. SOBRE --------------------------------------------------- */
 .sobre-container {
   display: flex;
   flex-direction: column;
@@ -440,7 +428,6 @@ h2 {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* 8. PÁGINAS CHEIAS (Estoque, Feitiços, Penseira) ------------ */
 .pagina-cheia {
   position: relative;
   z-index: 2;
@@ -501,7 +488,6 @@ h2 {
   box-shadow: 0 0 16px rgba(74, 222, 128, 0.12);
 }
 
-/* Estoque */
 .estoque-controles {
   display: flex;
   flex-wrap: wrap;
@@ -649,7 +635,6 @@ h2 {
   color: #a7c4ff;
 }
 
-/* Feitiços */
 .feiticos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -815,7 +800,6 @@ h2 {
   to { transform: rotate(-24deg) scaleX(1); }
 }
 
-/* Penseira */
 .bacia {
   position: relative;
   width: min(420px, 80vw);
@@ -1103,7 +1087,6 @@ h2 {
   border-color: var(--verde);
 }
 
-/* 9. RESPONSIVO ---------------------------------------------- */
 @media (max-width: 860px) {
   .container {
     overflow-y: auto;
@@ -1130,7 +1113,6 @@ h2 {
     background: linear-gradient(to top, var(--fundo-painel), transparent);
   }
 
-  /* o painel de texto ocupa todo o resto da tela, sem faixa vazia embaixo */
   .text {
     flex: 1 0 auto;
     justify-content: safe center;
@@ -1169,7 +1151,6 @@ h2 {
   }
 }
 
-/* Celular */
 @media (max-width: 600px) {
   .book-badge {
     font-size: 0.62rem;
@@ -1181,7 +1162,6 @@ h2 {
     padding: 15px 20px;
   }
 
-  /* botão de voltar com área de toque confortável */
   .back-button {
     padding: 12px 0;
   }
@@ -1195,7 +1175,6 @@ h2 {
     padding: 2px 0;
   }
 
-  /* abas viram uma faixa que desliza para o lado, em vez de empilhar */
   .abas {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -1262,7 +1241,6 @@ h2 {
     line-height: 1.65;
   }
 
-  /* Anterior | Próxima lado a lado, Emergir embaixo */
   .memoria-nav {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1283,7 +1261,6 @@ h2 {
   }
 }
 
-/* Celular deitado e telas baixas */
 @media (max-height: 520px) and (orientation: landscape) {
   .content {
     flex-direction: row;
@@ -1330,8 +1307,6 @@ h2 {
   }
 }
 
-/* Telas de toque: sem efeitos de "passar o mouse" que ficam presos após o toque,
-   e com o efeito de toque aparecendo enquanto o dedo pressiona */
 @media (hover: none) {
   .capitulo-item:hover,
   .ingrediente-card:hover,
@@ -1367,9 +1342,6 @@ h2 {
   }
 }
 
-/* Celular e tablet: menos efeitos contínuos para a rolagem e as animações ficarem lisas.
-   O brilho dos títulos fica parado (animar sombra de texto redesenha a tela a cada quadro),
-   a névoa de fundo some e metade das partículas descansa. */
 @media (max-width: 860px), (hover: none) {
   .magic-particles::before {
     animation: none;
@@ -1404,7 +1376,6 @@ h2 {
     animation-duration: 0.4s;
   }
 
-  /* Penseira: os mesmos movimentos, sem desfoque (o desfoque é refeito a cada quadro) */
   .bacia::before,
   .redemoinho,
   .frasco-fio {
@@ -1432,7 +1403,6 @@ h2 {
   100% { opacity: 0; transform: scale(1.04) rotate(3deg); }
 }
 
-/* iPhone: campos com letra menor que 16px fazem a tela dar zoom ao tocar */
 @media (max-width: 860px) {
   .campo-busca {
     font-size: 16px;

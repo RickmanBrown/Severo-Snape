@@ -1,5 +1,3 @@
-// Memórias guardadas na Penseira — a história das poções em frascos.
-
 export const memorias = [
   {
     epoca: "Pré-História",

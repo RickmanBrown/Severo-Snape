@@ -1,5 +1,3 @@
-// PARTE III — Refinamento e complexidade (3º ao 4º ano)
-
 export const parte3 = {
   id: "parte-3",
   numero: "Parte III",

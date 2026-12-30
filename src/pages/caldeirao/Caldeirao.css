@@ -1,8 +1,3 @@
-/* =========================================================
-   O CALDEIRÃO — escolha da poção e bancada de preparo
-   ========================================================= */
-
-/* ---------- escolha da poção ---------- */
 .cardapio-pocoes {
   list-style: none;
   display: grid;
@@ -57,7 +52,6 @@
   color: #a7c4ff;
 }
 
-/* ---------- bancada ---------- */
 .pagina-bancada { padding-top: 1.4rem; }
 
 .bancada {
@@ -115,7 +109,6 @@
 .ajuda:hover,
 .ajuda.ativa { color: var(--verde); border-bottom-color: currentColor; }
 
-/* ---------- caldeirão ---------- */
 .palco {
   position: relative;
   border-radius: 6px;
@@ -196,7 +189,6 @@
   100% { opacity: 0; transform: translateY(-22px); }
 }
 
-/* a colher percorre a elipse do líquido; o sentido anti-horário é a mesma volta ao contrário */
 .colher.horario { animation: volta 0.55s linear; }
 .colher.anti { animation: volta 0.55s linear reverse; }
 
@@ -288,7 +280,6 @@
 .fala-snape.tom-erro { color: #fca5a5; }
 .fala-snape.tom-bom { color: #a7f3d0; }
 
-/* ---------- passo e resultado ---------- */
 .passo-cartao,
 .resultado-pocao {
   padding: 1rem 1.2rem;
@@ -344,7 +335,6 @@
 .resultado-botoes .aba { background: #14201a; color: #e2e8f0; }
 .resultado-botoes .aba.ativa { color: var(--verde); }
 
-/* ---------- ferramentas e prateleira ---------- */
 .coluna-acoes {
   min-width: 0;
   border: none;
@@ -438,8 +428,6 @@
   }
 }
 
-/* ---------- responsivo ---------- */
-/* no computador o caldeirão acompanha a rolagem */
 @media (min-width: 861px) and (min-height: 700px) {
   .coluna-caldeirao { position: sticky; top: 1rem; }
 }
@@ -449,7 +437,6 @@
   .cardapio-pocoes li:nth-child(n) { grid-column: auto; }
 }
 
-/* tablet em pé e celular: o caldeirão fica preso no topo enquanto a prateleira rola */
 @media (max-width: 860px) and (min-height: 521px) {
   .bancada { grid-template-columns: minmax(0, 1fr); }
 
@@ -480,7 +467,6 @@
   .prateleira { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* celular deitado: caldeirão de um lado, bancada do outro */
 @media (max-height: 520px) and (orientation: landscape) {
   .pagina-bancada { padding-top: 0.5rem; }
   .bancada { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0.4rem 1.2rem; }
@@ -492,7 +478,6 @@
   .passo-margem { font-size: 1.2rem; }
 }
 
-/* celular pequeno em pé: caldeirão menor para sobrar espaço para a prateleira */
 @media (max-width: 600px) and (min-height: 521px) and (max-height: 700px) {
   .caldeirao-svg { height: 84px; }
   .fala-snape { font-size: 0.85rem; }

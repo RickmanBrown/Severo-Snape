@@ -1,5 +1,3 @@
-// PARTE II — Desenvolvimento técnico (2º ano)
-
 export const parte2 = {
   id: "parte-2",
   numero: "Parte II",

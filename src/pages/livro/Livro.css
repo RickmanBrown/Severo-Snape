@@ -1,7 +1,3 @@
-/* =========================================================
-   LIVRO DO PRÍNCIPE MESTIÇO — leitor em tela cheia
-   ========================================================= */
-
 .livro-overlay {
   --pergaminho: #efe3c4;
   --pergaminho-claro: #f6eed8;
@@ -31,7 +27,6 @@
   to { opacity: 1; }
 }
 
-/* ---------- barra superior e rodapé ---------- */
 .livro-barra,
 .livro-rodape {
   display: flex;
@@ -104,7 +99,6 @@
   transition: width 0.4s ease;
 }
 
-/* ---------- corpo: índice + mesa ---------- */
 .livro-corpo {
   position: relative;
   display: grid;
@@ -261,7 +255,6 @@
   color: #a7c4ff;
 }
 
-/* ---------- a mesa e a folha de pergaminho ---------- */
 .livro-mesa {
   min-height: 0;
   display: flex;
@@ -322,7 +315,6 @@
   opacity: 0.7;
 }
 
-/* ---------- tipografia da página ---------- */
 .titulo-pagina,
 .receita-titulo {
   font-family: "Cinzel", serif;
@@ -424,7 +416,6 @@
   font-size: 0.98rem;
 }
 
-/* ---------- a tinta do Príncipe ---------- */
 .margem,
 .correcao-mao,
 .nota-curta,
@@ -500,7 +491,6 @@
   font-style: italic;
 }
 
-/* ---------- capa ---------- */
 .folha-capa {
   background:
     radial-gradient(ellipse at 30% 20%, rgba(74, 222, 128, 0.08), transparent 55%),
@@ -589,7 +579,6 @@
   box-shadow: 0 0 25px rgba(201, 165, 74, 0.35);
 }
 
-/* ---------- sumário e aberturas ---------- */
 .sumario-intro {
   font-style: italic;
   color: var(--tinta-suave);
@@ -763,7 +752,6 @@
   padding-left: 0.5rem;
 }
 
-/* ---------- receita ---------- */
 .receita-cabecalho {
   position: relative;
   padding-bottom: 0.5rem;
@@ -1189,7 +1177,6 @@
   text-align: center;
 }
 
-/* ---------- interações ---------- */
 .revelar {
   margin: 1.4rem 0;
   text-align: center;
@@ -1334,7 +1321,6 @@
   color: var(--verde-sonserina);
 }
 
-/* ---------- blocos especiais ---------- */
 .tabela-wrap {
   overflow-x: auto;
   margin: 1rem 0 1.4rem;
@@ -1585,7 +1571,6 @@
 .el.terra { right: -2rem; top: 50%; transform: translateY(-50%); color: #4f6b2c; }
 .el.centro { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; color: #b08a2e; background: none; }
 
-/* ---------- efeitos animados do cabeçalho ---------- */
 .efeito {
   position: absolute;
   inset: -1.5rem -1rem 0;
@@ -1707,7 +1692,6 @@
   75% { filter: blur(2.5px); opacity: 0.35; }
 }
 
-/* ---------- temas por poção ---------- */
 .tema-rosa .receita-cabecalho {
   background: radial-gradient(ellipse at 30% 40%, rgba(244, 200, 220, 0.6), transparent 70%);
 }
@@ -1826,7 +1810,6 @@
   filter: drop-shadow(0 0 6px rgba(140, 170, 200, 0.7));
 }
 
-/* Parte V — tinta prateada sobre papel escuro */
 .folha-legado {
   --tinta: #e2e6ee;
   --tinta-suave: #9aa5b8;
@@ -1874,7 +1857,6 @@
   text-shadow: 0 0 10px rgba(185, 201, 255, 0.35);
 }
 
-/* ---------- responsivo ---------- */
 @media (max-width: 960px) {
   .livro-corpo {
     grid-template-columns: 1fr;
@@ -1925,7 +1907,6 @@
     font-size: 1rem;
   }
 
-  /* em coluna estreita o texto justificado abre buracos entre as palavras */
   .paragrafo {
     text-align: left;
   }
@@ -1951,7 +1932,6 @@
   }
 }
 
-/* iPhone: campos com letra menor que 16px fazem a tela dar zoom ao tocar */
 @media (max-width: 960px) {
   .indice-busca input {
     font-size: 16px;
@@ -1975,7 +1955,6 @@
   }
 }
 
-/* Celular deitado: barras mais finas para sobrar espaço para a página */
 @media (max-height: 520px) and (orientation: landscape) {
   .livro-barra,
   .livro-rodape {
@@ -1996,7 +1975,6 @@
   }
 }
 
-/* Telas de toque: efeitos que dependiam do mouse respondem ao toque */
 @media (max-width: 860px), (hover: none) {
   .tema-vidro .receita-intro {
     backdrop-filter: none;

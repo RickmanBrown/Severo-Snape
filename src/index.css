@@ -1,7 +1,3 @@
-/* =========================================================
-   BASE GLOBAL — fontes carregadas no index.html
-   ========================================================= */
-
 :root {
   --fundo: #05070a;
   --fundo-painel: #0f172a;
@@ -48,7 +44,6 @@ body {
 
 button {
   font: inherit;
-  /* toque responde na hora, sem o retângulo azul do navegador */
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }

@@ -4,6 +4,7 @@ import Blocos from "./Blocos.jsx";
 import Receita from "./Receita.jsx";
 import { Margem } from "./Elementos.jsx";
 import "./Livro.css";
+import { guardarNoNavegador, lerDoNavegador } from "../../armazenamento.js";
 
 const paginas = montarPaginas();
 const indicePorId = new Map(paginas.map((p, i) => [p.id, i]));
@@ -11,12 +12,7 @@ const textoBusca = paginas.map((p) => (p.tipo === "receita" || p.tipo === "texto
 const CHAVE_PAGINA = "diario-principe:pagina";
 
 function paginaInicial() {
-  try {
-    const salvo = localStorage.getItem(CHAVE_PAGINA);
-    return indicePorId.get(salvo) ?? 0;
-  } catch {
-    return 0;
-  }
+  return indicePorId.get(lerDoNavegador(CHAVE_PAGINA)) ?? 0;
 }
 
 function Capa({ aoAbrir }) {
@@ -192,11 +188,7 @@ export default function Livro({ aoVoltar }) {
   }, [busca]);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(CHAVE_PAGINA, atual.id);
-    } catch {
-      /* armazenamento indisponível: segue sem lembrar a página */
-    }
+    guardarNoNavegador(CHAVE_PAGINA, atual.id);
     folhaRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   }, [atual.id]);
 

@@ -1,4 +1,3 @@
-// Desenho de cada ingrediente, pintado com a cor dele
 const FORMAS = {
   frasco: (c) => (
     <>

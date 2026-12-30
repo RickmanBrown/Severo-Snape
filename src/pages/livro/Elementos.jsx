@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { niveis } from "../../data/livro/index.js";
 
-// Anotação manuscrita do Príncipe na margem
 export function Margem({ children, className = "" }) {
   if (!children) return null;
   return (
@@ -11,7 +10,6 @@ export function Margem({ children, className = "" }) {
   );
 }
 
-// Texto impresso riscado com a correção escrita por cima
 export function Riscado({ original, correcao }) {
   return (
     <div className="riscado-bloco">
@@ -21,7 +19,6 @@ export function Riscado({ original, correcao }) {
   );
 }
 
-// Selo carimbado em diagonal (CONFIDENCIAL, LETAL…)
 export function Selo({ texto }) {
   if (!texto) return null;
   return (
@@ -42,7 +39,6 @@ export function NivelBadge({ nivel }) {
   );
 }
 
-// Frasco desenhado em SVG, preenchido com a cor final da poção
 export function Frasco({ cor = "#888", tamanho = 64, pulsando = false }) {
   const id = `liq-${cor.replace("#", "")}`;
   return (
@@ -61,7 +57,6 @@ export function Frasco({ cor = "#888", tamanho = 64, pulsando = false }) {
   );
 }
 
-// Botão que revela uma resposta escrita pelo Príncipe
 export function Revelar({ pergunta, resposta }) {
   const [aberto, setAberto] = useState(false);
   return (

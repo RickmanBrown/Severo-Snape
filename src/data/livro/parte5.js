@@ -1,5 +1,3 @@
-// PARTE V — O Legado do Príncipe (receitas autorais e homenagens)
-
 export const parte5 = {
   id: "parte-5",
   numero: "Parte V",

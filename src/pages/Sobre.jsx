@@ -59,7 +59,6 @@ function Sobre({ aoVoltar }) {
         </section>
       </article>
 
-      {/* Botão para retornar ao sumário de capítulos */}
       <button className="back-button" onClick={aoVoltar}>
         Voltar ao Sumário
       </button>

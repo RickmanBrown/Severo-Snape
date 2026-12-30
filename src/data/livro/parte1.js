@@ -1,6 +1,3 @@
-// PARTE I — Fundamentos para iniciantes (1º ano)
-// Conteúdo reescrito a partir das anotações do Príncipe Mestiço.
-
 export const prefacio = {
   id: "prefacio",
   titulo: "Prefácio",

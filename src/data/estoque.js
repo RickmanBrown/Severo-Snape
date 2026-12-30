@@ -1,6 +1,3 @@
-// Estoque privado do Príncipe: instrumentos, proteção e ingredientes.
-// perigo: 0 = inofensivo · 1 = cuidado · 2 = perigoso · 3 = letal
-
 export const gruposEstoque = [
   { id: "botanico", nome: "Botânica", simbolo: "❦", descricao: "Ervas, raízes, flores e fungos" },
   { id: "animal", nome: "Animais", simbolo: "☙", descricao: "Partes e secreções de criaturas" },

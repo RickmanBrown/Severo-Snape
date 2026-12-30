@@ -1,9 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Regras de segurança gravadas no index.html do site publicado (só no build:
-// o modo de desenvolvimento precisa de scripts que estas regras bloqueariam).
-// upgrade-insecure-requests faz o navegador trocar qualquer http:// por https://.
 const politicaDeSeguranca = [
   "default-src 'self'",
   "script-src 'self'",
@@ -25,7 +22,6 @@ const segurancaNoBuild = {
   ],
 }
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), segurancaNoBuild],
 })

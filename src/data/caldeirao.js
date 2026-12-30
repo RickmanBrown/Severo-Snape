@@ -1,6 +1,3 @@
-// Conteúdo do caldeirão interativo: prateleira de ingredientes e as cinco poções.
-// As fórmulas seguem as receitas que já estão no livro (src/data/livro).
-
 export const tiposIngrediente = [
   { id: "todos", nome: "Todos" },
   { id: "liquido", nome: "Líquidos" },
@@ -9,7 +6,6 @@ export const tiposIngrediente = [
   { id: "mineral", nome: "Minerais e pós" },
 ];
 
-// preparavel: pode ser cortado ou esmagado antes de ir ao caldeirão
 export const ingredientes = [
   { id: "agua", nome: "Água purificada", tipo: "liquido", forma: "frasco", cor: "#9cc4d8" },
   { id: "hidromel", nome: "Hidromel", tipo: "liquido", forma: "frasco", cor: "#e0a63a" },
@@ -66,10 +62,6 @@ const fogo = (nivel) => ({ tipo: "fogo", nivel, vezes: 1 });
 const esperar = { tipo: "esperar", vezes: 1 };
 const varinha = { tipo: "varinha", vezes: 1 };
 
-/* Passo: { faz, texto, dica, margem?, cor?, fala? }
-   texto  = o que está impresso no livro
-   margem = anotação do Príncipe (ler é de graça)
-   dica   = a resposta exata (pesa na nota) */
 export const pocoes = [
   {
     id: "elixir-sedativo",
@@ -100,7 +92,6 @@ export const pocoes = [
     cor: "#f3f1ea",
     nomeCor: "Pasta branca homogênea",
     elogio: "Uma pasta branca, homogênea, e o caldeirão ainda inteiro. Surpreendente.",
-    // espinhos com o fogo aceso derretem o caldeirão na hora
     desastre: { ingrediente: "espinhos", fala: "Garoto idiota! Espinhos de porco-espinho com o fogo aceso? O caldeirão derreteu." },
     passos: [
       { faz: ing("agua"), texto: "Coloque a água purificada no caldeirão.", dica: "Toque em “Água purificada”.", cor: "#9cc4d8" },

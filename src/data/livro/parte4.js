@@ -1,5 +1,3 @@
-// PARTE IV — O nível superior (5º ao 7º ano)
-
 export const parte4 = {
   id: "parte-4",
   numero: "Parte IV",

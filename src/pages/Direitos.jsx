@@ -1,4 +1,3 @@
-// Aviso de direitos autorais mostrado no rodapé das páginas
 function Direitos() {
   return (
     <footer className="direitos">

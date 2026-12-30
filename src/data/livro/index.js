@@ -13,7 +13,6 @@ export const capaDoLivro = {
 export { prefacio };
 export const partes = [parte1, parte2, parte3, parte4, parte5];
 
-// Escala de classificação do Ministério (Capítulo X)
 export const niveis = {
   I: { sigla: "I", nome: "Inofensiva", cor: "#5b8fd6", texto: "Baixo risco e estabilidade garantida, como poções de limpeza e soluções simples. Pode ser produzida em grandes lotes." },
   E: { sigla: "E", nome: "Elementar", cor: "#4caf7a", texto: "Exige supervisão básica e conhecimento técnico. Nível escolar inicial; proibida sem um responsável qualificado." },
@@ -24,7 +23,6 @@ export const niveis = {
   Autoral: { sigla: "✦", nome: "Receita do Príncipe", cor: "#9aa7b8", texto: "Fórmula escrita à mão, fora de qualquer catálogo do Ministério." },
 };
 
-// Lista linear de páginas para a navegação do leitor
 export function montarPaginas() {
   const paginas = [{ tipo: "capa", id: "capa", titulo: "Capa" }, { tipo: "sumario", id: "sumario", titulo: "Sumário" }];
   paginas.push({ ...prefacio, parte: null, capitulo: null });
@@ -37,7 +35,6 @@ export function montarPaginas() {
   return paginas;
 }
 
-// Texto plano de uma seção, para a busca
 export function textoDaSecao(sec) {
   const partesTexto = [sec.titulo, sec.subtitulo, sec.margem];
   if (Array.isArray(sec.descricao)) partesTexto.push(...sec.descricao);

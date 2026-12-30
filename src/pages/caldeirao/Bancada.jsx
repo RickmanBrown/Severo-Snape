@@ -76,7 +76,6 @@ export default function Bancada({ pocaoId, aoSair }) {
     if (fase === "pronta") guardarNota(pocaoId, notaDe(estado));
   }, [estado, fase, pocaoId]);
 
-  // ao abrir a bancada e ao terminar, mostra o caldeirão
   useEffect(() => {
     topo.current?.scrollIntoView({ block: "start" });
   }, [fase]);
